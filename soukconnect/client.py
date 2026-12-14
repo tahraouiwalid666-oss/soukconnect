@@ -1,13 +1,9 @@
 import re
 
-EMAIL_REGEX = re.compile(
-    r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$",
-    re.IGNORECASE
-)
+EMAIL_REGEX = re.compile(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", re.IGNORECASE)
 
 
 class Client:
-
     def __init__(self, nom, email, ville, est_pro=False):
         if not nom.strip():
             raise ValueError("Le nom est obligatoire")
