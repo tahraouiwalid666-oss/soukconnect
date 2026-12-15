@@ -5,13 +5,13 @@ from __future__ import annotations
 from decimal import Decimal
 
 from soukconnect.client import Client
-from soukconnect.produit import Produit, verifier_quantite
+from soukconnect.produit import ProduitEnStock, verifier_quantite
 
 
 class LignePanier:
     """Un produit et sa quantité dans le panier."""
 
-    def __init__(self, produit: Produit, quantite: int):
+    def __init__(self, produit: ProduitEnStock, quantite: int):
         verifier_quantite(quantite)
         self.produit = produit
         self.quantite = quantite
@@ -42,18 +42,18 @@ class Panier:
     def lignes(self) -> tuple[LignePanier, ...]:
         return tuple(self._lignes.values())
 
-    def quantite_de(self, produit: Produit) -> int:
+    def quantite_de(self, produit: ProduitEnStock) -> int:
         if produit.sku in self._lignes:
             return self._lignes[produit.sku].quantite
         return 0
 
-    def ajouter(self, produit: Produit, quantite: int = 1) -> None:
+    def ajouter(self, produit: ProduitEnStock, quantite: int = 1) -> None:
         verifier_quantite(quantite)
         total = self.quantite_de(produit) + quantite
         produit.verifier_disponibilite(total)
         self._lignes[produit.sku] = LignePanier(produit, total)
 
-    def retirer(self, produit: Produit, quantite: int | None = None) -> None:
+    def retirer(self, produit: ProduitEnStock, quantite: int | None = None) -> None:
         ligne = self._lignes[produit.sku]
 
         if quantite is not None:
@@ -64,7 +64,7 @@ class Panier:
         else:
             ligne.quantite -= quantite
 
-    def changer_quantite(self, produit: Produit, quantite: int) -> None:
+    def changer_quantite(self, produit: ProduitEnStock, quantite: int) -> None:
         verifier_quantite(quantite)
         ligne = self._lignes[produit.sku]
         produit.verifier_disponibilite(quantite)
