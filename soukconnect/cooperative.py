@@ -17,7 +17,8 @@ class Cooperative:
             raise ValueError("Le nom de la coopérative est obligatoire")
         self._nom = nom.strip()
         self._ville = ville.strip()
-        self._produits: list[ProduitEnStock] = []
+        self._produits: list[Produit] = []
+        self._skus: set[str] = set()
 
     @property
     def nom(self) -> str:
@@ -32,13 +33,14 @@ class Cooperative:
         """Les produits publiés, en lecture seule (un tuple ne se modifie pas)."""
         return tuple(self._produits)
 
-    def publier(self, produit: ProduitEnStock) -> None:
+    def publier(self, produit: Produit) -> None:
         """Ajoute un produit au catalogue de la coopérative."""
         if produit.cooperative is not self:
             raise ValueError("Ce produit appartient à une autre coopérative")
-        if any(p.sku == produit.sku for p in self._produits):  # recherche linéaire : O(n)
+        if produit.sku in self._skus:
             raise ValueError(f"Le SKU {produit.sku} est déjà publié")
         self._produits.append(produit)
+        self._skus.add(produit.sku)
 
     def valeur_stock(self) -> Decimal:
         """Valeur totale du stock de la coopérative, au prix de vente."""
