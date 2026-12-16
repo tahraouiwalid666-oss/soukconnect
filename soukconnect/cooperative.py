@@ -6,8 +6,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # évite un import circulaire : produit.py importe cooperative.py
-    from soukconnect.produit import ProduitEnStock
-
+    from soukconnect.produit import Produit
 
 class Cooperative:
     """Une coopérative d'artisans qui publie ses produits sur SoukConnect."""
