@@ -5,8 +5,8 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:  # évite un import circulaire : produit.py importe cooperative.py
-    from soukconnect.produit import Produit
+if TYPE_CHECKING:
+    from soukconnect.produit import Produit, ProduitEnStock
 
 class Cooperative:
     """Une coopérative d'artisans qui publie ses produits sur SoukConnect."""
